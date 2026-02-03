@@ -1,0 +1,657 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Waychem | SoluBac – Soluciones biológicas para trampas de grasa y tanques sépticos</title>
+  <meta name="description" content="Waychem: asesoría química y soluciones biológicas para trampas de grasa, tanques sépticos y tratamiento de aguas. Atención en Panamá." />
+  <style>
+    :root{
+      --emerald:#1FAE4B;
+      --lime:#6CD34A;
+      --aqua:#2FA4D9;
+      --turq:#3CC7C3;
+      --deep:#0F5C7A;
+      --bg:#071b24;
+      --card:#0b2632;
+      --muted:#cfe7f1;
+      --text:#ffffff;
+      --line:rgba(255,255,255,.12);
+      --shadow: 0 16px 50px rgba(0,0,0,.35);
+      --radius: 18px;
+      --radius2: 24px;
+    }
+
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{
+      margin:0;
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, Arial, "Noto Sans", "Helvetica Neue", sans-serif;
+      color:var(--text);
+      background:
+        radial-gradient(900px 500px at 15% 10%, rgba(47,164,217,.30), transparent 55%),
+        radial-gradient(900px 500px at 85% 30%, rgba(31,174,75,.26), transparent 50%),
+        linear-gradient(180deg, #05141b 0%, #061e29 60%, #041218 100%);
+      overflow-x:hidden;
+    }
+
+    a{color:inherit; text-decoration:none}
+    .container{width:min(1100px, 92%); margin:0 auto}
+
+    /* Top bar */
+    .topbar{
+      position:sticky; top:0; z-index:50;
+      backdrop-filter: blur(10px);
+      background: rgba(6, 20, 27, .55);
+      border-bottom:1px solid var(--line);
+    }
+    .topbar .inner{
+      display:flex; align-items:center; justify-content:space-between;
+      padding:14px 0;
+      gap:16px;
+    }
+    .brand{
+      display:flex; align-items:center; gap:12px;
+      font-weight:800; letter-spacing:.3px;
+    }
+    .logo{
+      width:38px; height:38px; border-radius:12px;
+      background: conic-gradient(from 210deg, var(--emerald), var(--aqua), var(--turq), var(--lime), var(--emerald));
+      box-shadow: 0 10px 22px rgba(47,164,217,.22);
+      position:relative;
+      outline:1px solid rgba(255,255,255,.15);
+    }
+    .logo:after{
+      content:"";
+      position:absolute; inset:9px;
+      border-radius:10px;
+      background: rgba(5,20,27,.7);
+      outline:1px solid rgba(255,255,255,.12);
+    }
+    .brand small{
+      display:block;
+      color:rgba(255,255,255,.72);
+      font-weight:600;
+      margin-top:2px;
+      letter-spacing:0;
+    }
+
+    .nav{
+      display:flex; gap:18px; align-items:center;
+      color:rgba(255,255,255,.8);
+      font-weight:650;
+      font-size:14px;
+    }
+    .nav a{opacity:.9}
+    .nav a:hover{opacity:1}
+
+    .btn{
+      display:inline-flex; align-items:center; justify-content:center;
+      gap:10px;
+      padding:12px 16px;
+      border-radius:14px;
+      border:1px solid rgba(255,255,255,.18);
+      background: rgba(255,255,255,.06);
+      color:var(--text);
+      font-weight:800;
+      letter-spacing:.2px;
+      box-shadow: 0 10px 26px rgba(0,0,0,.22);
+      transition: transform .15s ease, background .15s ease, border-color .15s ease;
+      cursor:pointer;
+      user-select:none;
+    }
+    .btn:hover{transform: translateY(-1px); background: rgba(255,255,255,.10); border-color: rgba(255,255,255,.28)}
+    .btn.primary{
+      border:none;
+      background: linear-gradient(135deg, var(--emerald), var(--aqua));
+      box-shadow: 0 18px 42px rgba(47,164,217,.22);
+    }
+    .btn.primary:hover{filter: brightness(1.05)}
+    .btn.small{padding:10px 12px; border-radius:12px; font-size:13px}
+    .hide-mobile{display:none}
+
+    /* Hero */
+    .hero{padding:56px 0 30px}
+    .hero-grid{
+      display:grid;
+      grid-template-columns: 1.15fr .85fr;
+      gap:26px;
+      align-items:stretch;
+    }
+    .kicker{
+      display:inline-flex;
+      align-items:center;
+      gap:10px;
+      padding:10px 12px;
+      border-radius:999px;
+      background: rgba(255,255,255,.06);
+      border:1px solid rgba(255,255,255,.14);
+      color:rgba(255,255,255,.86);
+      font-weight:750;
+      font-size:13px;
+      width:max-content;
+    }
+    .dot{
+      width:10px;height:10px;border-radius:50%;
+      background: linear-gradient(135deg, var(--lime), var(--turq));
+      box-shadow: 0 0 0 5px rgba(108,211,74,.12);
+    }
+    h1{
+      margin:14px 0 10px;
+      font-size: clamp(30px, 4.2vw, 50px);
+      line-height: 1.05;
+      letter-spacing: -0.8px;
+    }
+    .lead{
+      margin:0;
+      color:rgba(255,255,255,.80);
+      font-size: clamp(15px, 1.7vw, 18px);
+      line-height:1.55;
+      max-width: 62ch;
+    }
+    .hero-actions{
+      display:flex; flex-wrap:wrap; gap:12px;
+      margin-top:18px;
+      align-items:center;
+    }
+    .trust-row{
+      display:flex; flex-wrap:wrap; gap:12px;
+      margin-top:18px;
+      color:rgba(255,255,255,.75);
+      font-weight:650;
+      font-size:13px;
+    }
+    .pill{
+      display:inline-flex; align-items:center; gap:8px;
+      padding:10px 12px;
+      border-radius:999px;
+      border:1px solid rgba(255,255,255,.14);
+      background: rgba(255,255,255,.05);
+    }
+    .check{
+      width:18px;height:18px;border-radius:6px;
+      background: rgba(31,174,75,.18);
+      border:1px solid rgba(31,174,75,.35);
+      display:grid; place-items:center;
+      font-size:12px;
+      color: var(--lime);
+    }
+
+    /* Right card */
+    .card{
+      background: rgba(11,38,50,.72);
+      border:1px solid rgba(255,255,255,.14);
+      border-radius: var(--radius2);
+      box-shadow: var(--shadow);
+      padding:18px;
+      position:relative;
+      overflow:hidden;
+    }
+    .card:before{
+      content:"";
+      position:absolute; inset:-2px;
+      background:
+        radial-gradient(450px 260px at 90% 10%, rgba(108,211,74,.18), transparent 65%),
+        radial-gradient(520px 280px at 20% 90%, rgba(47,164,217,.20), transparent 70%);
+      pointer-events:none;
+    }
+    .card > *{position:relative}
+    .card h3{margin:0 0 6px; font-size:18px}
+    .card p{margin:0 0 12px; color:rgba(255,255,255,.80); line-height:1.45}
+    .mini-grid{
+      display:grid; gap:10px;
+      margin-top:12px;
+    }
+    .mini{
+      display:flex; gap:12px; align-items:flex-start;
+      padding:12px;
+      border-radius:16px;
+      border:1px solid rgba(255,255,255,.12);
+      background: rgba(255,255,255,.04);
+    }
+    .icon{
+      width:40px;height:40px;border-radius:14px;
+      background: rgba(47,164,217,.14);
+      border:1px solid rgba(47,164,217,.28);
+      display:grid; place-items:center;
+      font-size:18px;
+    }
+    .mini b{display:block; margin-bottom:3px}
+    .mini span{color:rgba(255,255,255,.75); font-size:13px; line-height:1.35}
+
+    /* Sections */
+    section{padding:46px 0}
+    .section-title{
+      margin:0 0 10px;
+      font-size: 26px;
+      letter-spacing:-.4px;
+    }
+    .section-sub{
+      margin:0 0 22px;
+      color:rgba(255,255,255,.78);
+      line-height:1.55;
+      max-width: 70ch;
+    }
+
+    .grid-3{
+      display:grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap:14px;
+    }
+    .feature{
+      padding:16px;
+      border-radius: var(--radius);
+      border:1px solid rgba(255,255,255,.12);
+      background: rgba(255,255,255,.04);
+      box-shadow: 0 12px 30px rgba(0,0,0,.18);
+    }
+    .feature h4{margin:8px 0 8px}
+    .feature p{margin:0; color:rgba(255,255,255,.78); line-height:1.45}
+    .tag{
+      display:inline-flex; align-items:center; gap:8px;
+      font-size:12px; font-weight:800;
+      color:rgba(255,255,255,.82);
+      border:1px solid rgba(255,255,255,.16);
+      background: rgba(255,255,255,.06);
+      padding:8px 10px;
+      border-radius:999px;
+      width:max-content;
+    }
+
+    /* Offer */
+    .offer{
+      display:grid;
+      grid-template-columns: 1fr 1fr;
+      gap:14px;
+    }
+    .offer .box{
+      padding:18px;
+      border-radius: var(--radius2);
+      border:1px solid rgba(255,255,255,.12);
+      background: rgba(255,255,255,.04);
+    }
+    .list{margin:12px 0 0; padding:0; list-style:none; display:grid; gap:10px}
+    .list li{
+      display:flex; gap:10px; align-items:flex-start;
+      color:rgba(255,255,255,.80);
+      line-height:1.4;
+    }
+
+    /* Form */
+    .form{
+      display:grid;
+      grid-template-columns: 1.15fr .85fr;
+      gap:14px;
+      align-items:start;
+    }
+    form{
+      padding:18px;
+      border-radius: var(--radius2);
+      border:1px solid rgba(255,255,255,.12);
+      background: rgba(255,255,255,.04);
+    }
+    label{display:block; font-weight:800; font-size:13px; margin:10px 0 6px; color:rgba(255,255,255,.88)}
+    input, textarea, select{
+      width:100%;
+      padding:12px 12px;
+      border-radius:14px;
+      border:1px solid rgba(255,255,255,.16);
+      background: rgba(6,20,27,.35);
+      color:var(--text);
+      outline:none;
+      font-size:14px;
+    }
+    input:focus, textarea:focus, select:focus{
+      border-color: rgba(47,164,217,.55);
+      box-shadow: 0 0 0 4px rgba(47,164,217,.12);
+    }
+    textarea{min-height:120px; resize:vertical}
+    .form-actions{display:flex; flex-wrap:wrap; gap:10px; margin-top:12px}
+    .note{
+      margin-top:10px;
+      color:rgba(255,255,255,.70);
+      font-size:12.5px;
+      line-height:1.4;
+    }
+
+    /* Footer */
+    footer{
+      border-top:1px solid var(--line);
+      padding:24px 0 40px;
+      color:rgba(255,255,255,.70);
+    }
+    .foot{
+      display:flex; flex-wrap:wrap; gap:10px;
+      align-items:center; justify-content:space-between;
+    }
+
+    /* Responsive */
+    @media (min-width: 900px){
+      .hide-mobile{display:inline-flex}
+    }
+    @media (max-width: 920px){
+      .hero-grid{grid-template-columns: 1fr; }
+      .form{grid-template-columns: 1fr}
+      .offer{grid-template-columns: 1fr}
+      .grid-3{grid-template-columns: 1fr}
+      .nav{display:none}
+    }
+  </style>
+</head>
+
+<body>
+  <header class="topbar">
+    <div class="container">
+      <div class="inner">
+        <div class="brand" aria-label="Waychem">
+          <div class="logo" aria-hidden="true"></div>
+          <div>
+            WAYCHEM
+            <small>Asesoría química & soluciones biológicas</small>
+          </div>
+        </div>
+
+        <nav class="nav" aria-label="Navegación">
+          <a href="#soluciones">Soluciones</a>
+          <a href="#beneficios">Beneficios</a>
+          <a href="#proceso">Cómo trabajamos</a>
+          <a href="#contacto">Contacto</a>
+        </nav>
+
+        <a class="btn primary small" href="#contacto">Quiero una cotización</a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- HERO -->
+    <section class="hero">
+      <div class="container">
+        <div class="hero-grid">
+          <div>
+            <div class="kicker"><span class="dot"></span> Prevención técnica para evitar olores, reboses y sanciones</div>
+            <h1>Trampas de grasa y tanques sépticos funcionando <span style="color:var(--lime)">como deben</span> (sin improvisar).</h1>
+            <p class="lead">
+              En Waychem ayudamos a restaurantes, hoteles y hogares a mantener sus sistemas sanitarios estables mediante
+              soluciones biológicas + acompañamiento técnico. Menos emergencias, menos malos olores y más control.
+            </p>
+
+            <div class="hero-actions">
+              <a class="btn primary" id="btnWhatsAppTop" href="https://wa.me/50769538288?text=Hola%20Waychem,%20quiero%20una%20evaluaci%C3%B3n%20t%C3%A9cnica%20para%20mi%20trampa%20de%20grasa%20/%20tanque%20s%C3%A9ptico." target="_blank" rel="noopener">
+                📲 Hablar por WhatsApp
+              </a>
+              <a class="btn" href="#contacto">📅 Agendar cita corta</a>
+              <a class="btn hide-mobile" href="mailto:servicioswaychem@gmail.com?subject=Solicitud%20de%20cita%20-%20Waychem&body=Hola%20Waychem,%0AQuiero%20coordinar%20una%20cita%20corta%20para%20hablar%20de%20soluciones%20para%20trampas%20de%20grasa%20y%20tanques%20s%C3%A9pticos.%0A%0A%2D%20Nombre%3A%0A%2D%20Negocio%2FUbicaci%C3%B3n%3A%0A%2D%20Tel%C3%A9fono%3A">
+                ✉️ Enviar correo
+              </a>
+            </div>
+
+            <div class="trust-row" role="list">
+              <div class="pill" role="listitem"><span class="check">✓</span> Enfoque preventivo</div>
+              <div class="pill" role="listitem"><span class="check">✓</span> Biológico (no corrosivo)</div>
+              <div class="pill" role="listitem"><span class="check">✓</span> Operación más estable</div>
+            </div>
+          </div>
+
+          <aside class="card" aria-label="Tarjeta de valor">
+            <h3>¿Qué problema estás evitando?</h3>
+            <p>
+              La grasa y los sólidos no “desaparecen”. Se acumulan, se endurecen y terminan en: malos olores,
+              retornos de agua, reboses y paradas operativas.
+            </p>
+
+            <div class="mini-grid">
+              <div class="mini">
+                <div class="icon">🧫</div>
+                <div>
+                  <b>SoluBac Interceptor</b>
+                  <span>Tratamiento biológico enfocado en degradación de grasas en trampas de grasa (uso continuo).</span>
+                </div>
+              </div>
+
+              <div class="mini">
+                <div class="icon">🏠</div>
+                <div>
+                  <b>SoluBac Septic</b>
+                  <span>Soporte biológico para tanques sépticos: ayuda a reducir carga orgánica y olores (manejo preventivo).</span>
+                </div>
+              </div>
+
+              <div class="mini">
+                <div class="icon">🧪</div>
+                <div>
+                  <b>Asesoría Waychem</b>
+                  <span>Diagnóstico, plan de dosificación, seguimiento y criterios técnicos (sin “recetas” genéricas).</span>
+                </div>
+              </div>
+            </div>
+
+            <div style="display:flex; gap:10px; margin-top:14px; flex-wrap:wrap">
+              <a class="btn small primary" href="#contacto">Quiero evaluación</a>
+              <a class="btn small" href="#proceso">Ver el proceso</a>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- SOLUCIONES -->
+    <section id="soluciones">
+      <div class="container">
+        <h2 class="section-title">Soluciones que puedes implementar ya</h2>
+        <p class="section-sub">
+          Si necesitas continuidad operativa, lo que sirve es un sistema: producto + método + control.
+        </p>
+
+        <div class="grid-3">
+          <div class="feature">
+            <div class="tag">🍽️ HoReCa</div>
+            <h4>Gestión de trampa de grasa</h4>
+            <p>Programa preventivo para reducir acumulación, controlar olores y mantener flujo estable.</p>
+          </div>
+
+          <div class="feature">
+            <div class="tag">🏠 Hogares</div>
+            <h4>Manejo de tanque séptico</h4>
+            <p>Enfoque biológico y buenas prácticas para evitar colapsos por malos hábitos y sobrecarga.</p>
+          </div>
+
+          <div class="feature">
+            <div class="tag">🏭 Empresas</div>
+            <h4>Soporte técnico</h4>
+            <p>Visita, diagnóstico, plan de acción y recomendaciones claras para tu operación real.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- BENEFICIOS -->
+    <section id="beneficios">
+      <div class="container">
+        <h2 class="section-title">Beneficios clave</h2>
+        <p class="section-sub">
+          Esto está diseñado para reducir emergencias y darte control. No es “milagro”, es constancia + criterio.
+        </p>
+
+        <div class="offer">
+          <div class="box">
+            <h3 style="margin:0 0 6px">Resultados operativos</h3>
+            <ul class="list">
+              <li><span class="check">✓</span> Menos olores molestos (control progresivo).</li>
+              <li><span class="check">✓</span> Menos reboses/retornos por obstrucciones.</li>
+              <li><span class="check">✓</span> Menos limpiezas de emergencia (mejor planificación).</li>
+              <li><span class="check">✓</span> Mayor estabilidad en sistemas sanitarios.</li>
+            </ul>
+          </div>
+
+          <div class="box">
+            <h3 style="margin:0 0 6px">Enfoque profesional</h3>
+            <ul class="list">
+              <li><span class="check">✓</span> Plan preventivo adaptado (no genérico).</li>
+              <li><span class="check">✓</span> Acompañamiento y seguimiento.</li>
+              <li><span class="check">✓</span> Recomendaciones claras para tu personal.</li>
+              <li><span class="check">✓</span> Enfoque biológico, compatible con operación diaria.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PROCESO -->
+    <section id="proceso">
+      <div class="container">
+        <h2 class="section-title">Cómo trabajamos</h2>
+        <p class="section-sub">
+          Si quieres cerrar negocio rápido, esto es lo que proponemos: diagnóstico corto + plan claro + implementación.
+        </p>
+
+        <div class="grid-3">
+          <div class="feature">
+            <div class="tag">Paso 1</div>
+            <h4>Diagnóstico inicial</h4>
+            <p>Te hacemos preguntas clave y, si aplica, visita técnica para ver condiciones reales (uso, hábitos, capacidad).</p>
+          </div>
+
+          <div class="feature">
+            <div class="tag">Paso 2</div>
+            <h4>Plan de acción</h4>
+            <p>Definimos dosis, frecuencia y buenas prácticas. Si se requiere limpieza mecánica, se recomienda sin maquillaje.</p>
+          </div>
+
+          <div class="feature">
+            <div class="tag">Paso 3</div>
+            <h4>Seguimiento</h4>
+            <p>Medimos avance por indicadores operativos (olor, nivel, flujo) y ajustamos el programa.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CONTACTO -->
+    <section id="contacto">
+      <div class="container">
+        <h2 class="section-title">Agenda una cita corta (10–15 min)</h2>
+        <p class="section-sub">
+          Déjanos tus datos y te contactamos. Si es urgente, escribe directo por WhatsApp.
+        </p>
+
+        <div class="form">
+          <form id="leadForm">
+            <label for="nombre">Nombre</label>
+            <input id="nombre" name="nombre" type="text" placeholder="Tu nombre" required />
+
+            <label for="tipo">Tipo de cliente</label>
+            <select id="tipo" name="tipo" required>
+              <option value="" selected disabled>Selecciona una opción</option>
+              <option>Restaurante / Cafetería</option>
+              <option>Hotel</option>
+              <option>Hogar</option>
+              <option>Industria / Empresa</option>
+              <option>Otro</option>
+            </select>
+
+            <label for="ubicacion">Ubicación</label>
+            <input id="ubicacion" name="ubicacion" type="text" placeholder="Ej. David, Chiriquí" />
+
+            <label for="telefono">Teléfono / WhatsApp</label>
+            <input id="telefono" name="telefono" type="tel" placeholder="Ej. 6xxx-xxxx" />
+
+            <label for="mensaje">¿Qué necesitas?</label>
+            <textarea id="mensaje" name="mensaje" placeholder="Ej. Olores fuertes / reboses / mantenimiento preventivo / trampa de grasa / tanque séptico..." required></textarea>
+
+            <div class="form-actions">
+              <button class="btn primary" type="submit">📲 Enviar a WhatsApp</button>
+              <a class="btn" href="mailto:servicioswaychem@gmail.com?subject=Solicitud%20de%20cita%20-%20Waychem">✉️ Enviar por correo</a>
+            </div>
+
+            <div class="note">
+              Contacto oficial: <b>6953-8288</b> · <b>servicioswaychem@gmail.com</b> · <b>@waychem_solubac</b>
+            </div>
+          </form>
+
+          <aside class="card">
+            <h3>Contacto directo</h3>
+            <p>Si quieres respuesta inmediata, escríbenos por WhatsApp con tu caso.</p>
+
+            <div class="mini-grid">
+              <div class="mini">
+                <div class="icon">📞</div>
+                <div>
+                  <b>Teléfono</b>
+                  <span>+507 6953-8288</span>
+                </div>
+              </div>
+
+              <div class="mini">
+                <div class="icon">✉️</div>
+                <div>
+                  <b>Email</b>
+                  <span>servicioswaychem@gmail.com</span>
+                </div>
+              </div>
+
+              <div class="mini">
+                <div class="icon">📸</div>
+                <div>
+                  <b>Instagram</b>
+                  <span>@waychem_solubac</span>
+                </div>
+              </div>
+            </div>
+
+            <div style="margin-top:14px; display:flex; gap:10px; flex-wrap:wrap">
+              <a class="btn primary" href="https://wa.me/50769538288?text=Hola%20Waychem,%20quiero%20una%20cita%20corta%20para%20ver%20soluciones%20(SoluBac%20Interceptor%20/%20Septic)." target="_blank" rel="noopener">Ir a WhatsApp</a>
+              <a class="btn" href="#soluciones">Ver soluciones</a>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      <div class="foot">
+        <div style="display:flex; align-items:center; gap:12px">
+          <div class="logo" aria-hidden="true" style="width:32px;height:32px;border-radius:12px"></div>
+          <div>
+            <b>WAYCHEM</b><br />
+            <span style="color:rgba(255,255,255,.65)">Asesoría química & ambiental · Soluciones biológicas</span>
+          </div>
+        </div>
+        <div>© <span id="year"></span> Waychem. Todos los derechos reservados.</div>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    // Año dinámico
+    document.getElementById("year").textContent = new Date().getFullYear();
+
+    // Form -> WhatsApp
+    const form = document.getElementById("leadForm");
+    form.addEventListener("submit", (e) => {
+      e.preventDefault();
+      const nombre = document.getElementById("nombre").value.trim();
+      const tipo = document.getElementById("tipo").value.trim();
+      const ubicacion = document.getElementById("ubicacion").value.trim();
+      const telefono = document.getElementById("telefono").value.trim();
+      const mensaje = document.getElementById("mensaje").value.trim();
+
+      const text =
+`Hola Waychem, quiero una cita corta.
+
+Nombre: ${nombre}
+Tipo: ${tipo}
+Ubicación: ${ubicacion || "No indicada"}
+Mi WhatsApp/Teléfono: ${telefono || "No indicado"}
+
+Caso:
+${mensaje}`;
+
+      const url = "https://wa.me/50769538288?text=" + encodeURIComponent(text);
+      window.open(url, "_blank", "noopener");
+    });
+  </script>
+</body>
+</html>
